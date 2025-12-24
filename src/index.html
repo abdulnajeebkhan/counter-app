@@ -1,0 +1,159 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="shortcut icon" href="./asset's/fav.png" type="image/x-icon">
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
+    <title>Simple Counter</title>
+</head>
+
+<body class="bg-black text-white h-[100vh] relative">
+    <header class="fixed  top-10 left-1/2 transform -translate-x-1/2 -translate-y-1/2 py-5 ">
+        <i id="infoIcon"
+            class="inline-block cursor-pointer text-2xl mx-3 hover:scale-125 transition-all duration-300 ri-error-warning-fill"></i>
+        <i id="settingIcon"
+            class="inline-block cursor-pointer text-2xl mx-3 hover:scale-125 transition-all duration-300 ri-settings-3-fill"></i>
+        <i id="resetIcon"
+            class="inline-block cursor-pointer text-2xl mx-3 hover:scale-125 hover:rotate-90 transition-all duration-300 ri-reset-right-line"></i>
+    </header>
+    <main class="h-full flex justify-center items-center">
+        <h1 id="h1" class="text-[25vw] font-semibold"></h1>
+
+
+        <button id="minus"><i
+                class="hover:scale-110 cursor-pointer hover:border-white transition-all duration-300 absolute to-50% left-10 py-3.5 px-4 text-3xl rounded-full bg-transparent border h over:border-2 opacity-40 hover:opacity-100 border-white font-bold ri-subtract-fill"></i></button>
+        <button id="plus"><i
+                class="hover:scale-110 cursor-pointer hover:border-white transition-all duration-300 absolute to-50% right-10 py-3.5 px-4 text-3xl rounded-full bg-transparent border h over:border-2 opacity-40 hover:opacity-100 border-white font-bold ri-add-large-fill"></i></button>
+
+        <div id="AVAILABLE" class="hidden absolute bottom-3 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+            <h1 id="availablecount" class="text-3xl text-center"></h1>
+            <h3 id="availabletext" class="font-mono mt-2">AVAILABLE</h3>
+        </div>
+    </main>
+
+
+    <div id="resetModal"
+        class="h-[100vh] w-[100vw] hidden flex flex-col justify-center items-center backdrop-blur-lg bg-[black] absolute top-0 z-10  transition-all duration-1000 ease-in">
+
+        <h1 class="text-4xl font-semibold mb-10">Reset Counter?</h1>
+        <button id="yes"
+            class="text-3xl font-semibold py-4 px-20 rounded-xl hover:border transition-all duration-75 my-2 border-white">Yes</button>
+        <button id="cancel"
+            class="text-3xl font-semibold py-4 px-14 rounded-xl hover:border transition-all duration-100 my-2 border-white">Cancel</button>
+
+
+        <button id="resetClose" class="absolute top-10 right-0"><i
+                class="hover:scale-110 cursor-pointer hover:border-white transition-all duration-300 absolute to-50% right-10 py-3 px-4 text-xl rounded-full bg-transparent border h over:border-2 opacity-40 hover:opacity-100 border-white font-bold ri-close-large-line"></i></button>
+    </div>
+
+    <div id="settingModal"
+        class="h-[100vh] w-[100vw] hidden  flex flex-col justify-center items-center backdrop-blur-md bg-[black] absolute top-0 z-10  transition-all duration-600">
+
+        <div class="flex justify-center items-center w-75 h-25 border-2 rounded-xl border-gray-100 black">
+            <h3 class="text-xl font-semibold">Set count = <input
+                    class="bg-white text-black rounded p-1 px-2 outline-0 w-20 cursor-pointer" type="number" name=""
+                    id="setCount"></h3>
+        </div>
+
+        <div class="my-6 w-75 h-40 border-2 rounded-xl border-gray-100 pt-8 pl-14 gap-3 black">
+            <div class="flex gap-3">
+                <h3 class="inline text-xl font-semibold">Limit <span id="Off"
+                        class="underline transition-all duration-300">Off</span> / <span id="On"
+                        class=" transition-all duration-300">On</span></h3>
+                <label class="switch inline">
+                    <input id="slide" type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <h3 id="maxtext" class="hidden block text-xl font-semibold mt-8">Maximum = <input
+                    class="bg-white text-black rounded p-1 px-2 outline-0 w-20 cursor-pointer" type="number" name=""
+                    id="maxinp"></h3>
+        </div>
+
+        <div class="parent w-75 h-54 border-2 rounded-xl border-gray-100 p-5 grid grid-cols-4 grid-rows-3 gap-x-5 gap-y-3 black">
+
+            <div id="" data-child
+                class="child box1 bg-black w-12 h-12 rounded cursor-pointer transition-all duration-300 hover:scale-110 shadow-[0_0_8px_6px_rgba(255,255,255,0.75)]">
+            </div>
+            <div id="" data-child
+                class="child box2 bg-white w-12 h-12 rounded cursor-pointer transition-all duration-300 hover:scale-110">
+            </div>
+            <div id="" data-child
+                class="child box3 bg-[#FF1493] w-12 h-12 rounded cursor-pointer transition-all duration-300 hover:scale-110">
+            </div>
+            <div id="" data-child
+                class="child box4 bg-[#BA55D3] w-12 h-12 rounded cursor-pointer transition-all duration-300 hover:scale-110">
+            </div>
+            <div id="" data-child
+                class="child box5 bg-[#8A2BE2] w-12 h-12 rounded cursor-pointer transition-all duration-300 hover:scale-110">
+            </div>
+            <div id="" data-child
+                class="child box6 bg-[#708090] w-12 h-12 rounded cursor-pointer transition-all duration-300 hover:scale-110">
+            </div>
+            <div id="" data-child
+                class="child box7 bg-[#00CED1] w-12 h-12 rounded cursor-pointer transition-all duration-300 hover:scale-110">
+            </div>
+            <div id="" data-child
+                class="child box8 bg-[#20B2AA] w-12 h-12 rounded cursor-pointer transition-all duration-300 hover:scale-110">
+            </div>
+            <div id="" data-child
+                class="child box9 bg-[#4169E1] w-12 h-12 rounded cursor-pointer transition-all duration-300 hover:scale-110">
+            </div>
+            <div id="" data-child
+                class="child box10 bg-[#1E90FF] w-12 h-12 rounded cursor-pointer transition-all duration-300 hover:scale-110">
+            </div>
+            <div id="" data-child
+                class="child box11 bg-[#00BFFF] w-12 h-12 rounded cursor-pointer transition-all duration-300 hover:scale-110">
+            </div>
+            <div id="" data-child
+                class="child box12 bg-[#4682B4] w-12 h-12 rounded cursor-pointer transition-all duration-300 hover:scale-110">
+            </div>
+        </div>
+
+
+
+        <button id="settingClose" class="absolute top-10 right-0"><i
+                class="hover:scale-110 cursor-pointer hover:border-white transition-all duration-300 absolute to-50% right-10 py-3 px-4 text-xl rounded-full bg-transparent border h over:border-2 opacity-40 hover:opacity-100 border-white font-bold ri-close-large-line"></i></button>
+    </div>
+
+    <div id="infoModal"
+        class="h-[100vh] w-[100vw] hidden text-center  flex flex-col justify-center items-center backdrop-blur-md bg-[black] absolute top-0 z-10  transition-all duration-1000 ease-in">
+
+        <h1 class="text-5xl font-bold">Simple Counter</h1>
+        <p class="text-2xl my-5">A simple tool for counting things and keeping <br> tracks of numbers. <a href="#"
+                class="underline decoration-dotted">learn more</a></p>
+        <button
+            class="cursor-pointer px-8 py-4 my-5 rounded-2xl text-xl font-bold bg-[#FB6263] hover:scale-110 transition-all duration-300 ease-in-out">Buy
+            me a coffee <i class="ri-heart-fill"></i> </button>
+        <p class="text-xl">By <a class=" underline decoration-dotted" href="#">henry Egloff</a>😊</p>
+        <h4 class="text-xl my-5">Please Check out my latest app...</h4>
+        <button
+            class="cursor-pointer text-2xl font-semibold py-4 px-10 rounded-xl border hover:scale-110 transition-all duration-100 my-2 border-white">Dice
+            3D</button>
+
+
+
+        <button id="infoClose" class="absolute top-10 right-0"><i
+                class="hover:scale-110 cursor-pointer hover:border-white transition-all duration-300 absolute to-50% right-10 py-3 px-4 text-xl rounded-full bg-transparent border h over:border-2 opacity-40 hover:opacity-100 border-white font-bold ri-close-large-line"></i></button>
+    </div>
+
+    </div>
+
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
+
+
+
+<!-- npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch
+
+shadow-[0_0_8px_6px_rgba(255,255,255,0.75)]
+
+  -->
